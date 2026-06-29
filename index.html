@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F6E56">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trilha Comunicação">
+<meta name="description" content="Trilha de aprendizagem em Comunicação Assertiva para RTs de Enfermagem — Grupo Alê.">
+<title>Trilha de Aprendizagem · Comunicação Assertiva</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap');
+
+:root{
+  --petroleo:#0F6E56;
+  --petroleo-dark:#0A4F3E;
+  --agua:#5DCAA5;
+  --coral:#D85A30;
+  --coral-dark:#B8431F;
+  --ink:#1C2A26;
+  --paper:#F6F9F7;
+  --card:#FFFFFF;
+  --line:#D8E4DE;
+  --muted:#5C6F68;
+  --font-display:'Montserrat', Arial, sans-serif;
+  --font-body:'Source Sans 3', Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--paper);
+  font-family:var(--font-body);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:920px;margin:0 auto;padding:0 18px 80px;}
+
+/* ---------- Header ---------- */
+.topbar{
+  background:linear-gradient(135deg,var(--petroleo) 0%, var(--petroleo-dark) 100%);
+  color:#fff;padding:28px 22px 26px;border-radius:0 0 28px 28px;
+  margin-bottom:8px;position:relative;overflow:hidden;
+}
+.topbar::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;
+  background:radial-gradient(circle, rgba(93,202,165,0.35), transparent 70%);
+}
+.eyebrow{
+  font-family:var(--font-display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--agua);font-weight:700;margin:0 0 6px;
+}
+.title{
+  font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1.25;margin:0 0 6px;
+}
+.subtitle{font-size:14.5px;color:#E4F3EC;margin:0 0 18px;max-width:560px;}
+.meta{font-size:12.5px;color:#BFE3D3;}
+.progress-wrap{margin-top:18px;}
+.progress-label{display:flex;justify-content:space-between;font-size:12.5px;color:#D6EFE4;margin-bottom:6px;font-weight:600;}
+.progress-track{height:8px;background:rgba(255,255,255,0.18);border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--coral);border-radius:99px;transition:width .5s ease;width:0%;}
+
+/* ---------- Trail ---------- */
+/* Base = mobile-first: coluna única, linha-guia à esquerda */
+.trail{position:relative;padding:22px 0 10px;}
+.trail-svg-line{position:absolute;left:27px;top:0;width:4px;height:100%;
+  background-image:linear-gradient(var(--agua) 60%, transparent 0%);
+  background-size:4px 14px;background-repeat:repeat-y;opacity:.55;z-index:0;}
+.node-row{display:flex;align-items:center;position:relative;z-index:1;margin-bottom:14px;}
+.node-card{
+  display:flex;align-items:center;gap:14px;width:100%;min-height:76px;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:16px;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  box-shadow:0 1px 2px rgba(20,40,32,0.04);-webkit-tap-highlight-color:transparent;
+}
+.node-card:active{transform:scale(.99);border-color:var(--agua);}
+.node-card.locked{cursor:not-allowed;opacity:.55;}
+.node-card.locked:active{transform:none;border-color:var(--line);}
+.node-card.done{border-color:var(--petroleo);background:#F1FAF6;}
+.node-bubble{
+  flex:none;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--petroleo);color:#fff;font-family:var(--font-display);font-weight:800;font-size:18px;
+  box-shadow:0 0 0 5px #fff, 0 0 0 6px var(--line);
+}
+.node-card.done .node-bubble{background:var(--petroleo-dark);}
+.node-card.locked .node-bubble{background:#A9B7B1;box-shadow:0 0 0 5px #fff, 0 0 0 6px var(--line);}
+.node-card.safety .node-bubble{background:var(--coral);}
+.node-bubble svg{width:24px;height:24px;}
+.node-text h3{font-family:var(--font-display);font-size:15px;margin:0 0 3px;font-weight:700;}
+.node-text p{font-size:13px;color:var(--muted);margin:0;line-height:1.4;}
+.node-tag{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--coral-dark);background:#FBE7DE;padding:2px 8px;border-radius:99px;}
+
+/* Telas largas: vira a trilha serpenteante alternada */
+@media (min-width:600px){
+  .trail{padding:36px 0 10px;}
+  .trail-svg-line{left:50%;transform:translateX(-50%);}
+  .node-row{margin-bottom:8px;min-height:128px;}
+  .node-row.right{justify-content:flex-end;}
+  .node-row.left{justify-content:flex-start;}
+  .node-card{width:78%;max-width:420px;}
+  .node-row.right .node-card{flex-direction:row-reverse;text-align:right;}
+  .node-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,110,86,0.14);border-color:var(--agua);}
+  .node-card.locked:hover{transform:none;box-shadow:0 1px 2px rgba(20,40,32,0.04);border-color:var(--line);}
+  .node-row.right .node-text{text-align:right;}
+}
+
+.start-flag, .end-cap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px auto 18px;position:relative;z-index:1;}
+.start-flag .circ, .end-cap .circ{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#fff;box-shadow:0 0 0 5px #fff, 0 0 0 6px var(--line);}
+.start-flag .circ svg, .end-cap .circ svg{width:30px;height:30px;}
+.start-flag span, .end-cap span{font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.end-cap .circ{background:var(--petroleo);}
+.end-cap.unlocked .circ{background:var(--coral);cursor:pointer;}
+
+/* ---------- Modal ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(13,30,24,0.55);display:none;align-items:flex-start;justify-content:center;
+  padding:26px 16px;z-index:50;overflow-y:auto;backdrop-filter:blur(2px);
+}
+.overlay.show{display:flex;}
+.modal{
+  background:var(--card);border-radius:22px;max-width:560px;width:100%;margin-top:18px;
+  overflow:hidden;box-shadow:0 30px 60px rgba(10,30,24,0.35);animation:pop .22s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98);}to{opacity:1;transform:none;}}
+.modal-head{background:var(--petroleo);color:#fff;padding:22px 24px;position:relative;}
+.modal-head.safety{background:linear-gradient(135deg,var(--coral) 0%, var(--coral-dark) 100%);}
+.modal-step{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#D6EFE4;font-weight:700;margin:0 0 6px;}
+.modal-head.safety .modal-step{color:#FCE2D5;}
+.modal-title{font-family:var(--font-display);font-weight:800;font-size:20px;margin:0;}
+.modal-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.18);border:none;color:#fff;
+  width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1;}
+.safety-badge{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--coral-dark);
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-top:10px;text-transform:uppercase;letter-spacing:.04em;}
+.modal-body{padding:22px 24px 8px;}
+.modal-body p{font-size:14.5px;line-height:1.65;color:var(--ink);margin:0 0 14px;}
+.modal-body strong{color:var(--petroleo-dark);}
+.resource{
+  background:#F1FAF6;border:1px solid #D7EFE2;border-radius:14px;padding:14px 16px;margin:18px 0 6px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.resource.safety-r{background:#FDF0EA;border-color:#F4D4C2;}
+.resource-icon{flex:none;width:34px;height:34px;border-radius:50%;background:var(--petroleo);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:14px;}
+.resource.safety-r .resource-icon{background:var(--coral);}
+.resource-text{flex:1;}
+.resource-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 2px;}
+.resource-title{font-size:13.5px;font-weight:600;margin:0 0 6px;color:var(--ink);}
+.resource a{font-size:12.5px;color:var(--petroleo-dark);text-decoration:none;font-weight:700;}
+.resource.safety-r a{color:var(--coral-dark);}
+.resource a:hover{text-decoration:underline;}
+.source-note{font-size:11.5px;color:var(--muted);margin:14px 0 0;font-style:italic;}
+.modal-foot{padding:18px 24px 24px;display:flex;justify-content:flex-end;gap:10px;}
+.btn{font-family:var(--font-body);font-weight:700;font-size:13.5px;border:none;border-radius:99px;
+  padding:11px 22px;cursor:pointer;transition:transform .12s ease, opacity .12s ease;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--petroleo);color:#fff;}
+.btn-primary.safety{background:var(--coral);}
+.btn-ghost{background:transparent;color:var(--muted);}
+
+/* ---------- Quiz ---------- */
+.quiz-q{margin-bottom:18px;}
+.quiz-q p.qtext{font-weight:600;margin-bottom:10px;}
+.opt{display:block;width:100%;text-align:left;background:#F6F9F7;border:1.5px solid var(--line);
+  border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:13.5px;cursor:pointer;font-family:var(--font-body);}
+.opt.correct{border-color:var(--petroleo);background:#EAF7F0;}
+.opt.wrong{border-color:var(--coral);background:#FDEFEA;}
+.opt[disabled]{cursor:default;}
+.quiz-result{display:none;}
+
+/* ---------- Certificate ---------- */
+.cert{
+  text-align:center;padding:34px 24px 30px;
+}
+.cert .shield{width:72px;height:72px;margin:0 auto 14px;}
+.cert h2{font-family:var(--font-display);font-weight:800;color:var(--petroleo-dark);margin:0 0 4px;font-size:19px;}
+.cert p{color:var(--muted);font-size:13.5px;margin:4px 0;}
+.cert .name-line{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--ink);margin-top:14px;}
+
+footer.legend{margin-top:30px;font-size:12px;color:var(--muted);text-align:center;line-height:1.6;}
+footer.legend b{color:var(--ink);}
+
+@media (max-width:560px){
+  .app{padding:0 14px 64px;}
+  .topbar{padding:24px 18px 22px;border-radius:0 0 22px 22px;}
+  .title{font-size:21px;}
+  .subtitle{font-size:14px;}
+  .overlay{padding:0;align-items:stretch;}
+  .modal{margin-top:0;border-radius:0;min-height:100%;max-width:none;}
+  .modal-body p{font-size:15px;}
+  .opt{padding:14px;font-size:14.5px;}
+  .btn{padding:13px 22px;font-size:14.5px;}
+  .modal-foot{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <p class="eyebrow">Grupo Alê · Educação Permanente em Saúde</p>
+    <h1 class="title">Trilha de Aprendizagem: Comunicação Assertiva para RTs de Enfermagem</h1>
+    <p class="subtitle">Um caminho de capacitação em 7 etapas para Responsáveis Técnicos e Coordenadores de Serviços de Enfermagem, com foco em comunicação eficaz e segurança do paciente.</p>
+    <p class="meta">UNIVIÇOSA · Extensão Curricular · 5º período de Enfermagem</p>
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="progressText">0 de 7 etapas concluídas</span><span id="progressPct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="trail">
+    <div class="trail-svg-line"></div>
+
+    <div class="start-flag">
+      <div class="circ" style="background:var(--agua)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 22V3h12l-3 4 3 4H4" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Início da trilha</span>
+    </div>
+
+    <div id="nodes"></div>
+
+    <div class="end-cap" id="endCap">
+      <div class="circ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3 2 8l10 5 10-5-10-5Z" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" stroke-linejoin="round"/></svg>
+      </div>
+      <span id="endCapLabel">Etapa 7 · Quiz e conclusão</span>
+    </div>
+  </div>
+
+  <footer class="legend">
+    Trilha elaborada pelo <b>Grupo Alê</b> (Ana Luiza Moreira, Alice Soares, Isabelly Santana, Natália Souza e João Lucas Schenttini) com base em literatura científica, normativas do Cofen/Anvisa/Ministério da Saúde e na metodologia de Trilhas de Aprendizagem em Educação Permanente em Saúde.
+  </footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const ICONS = {
+  talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" stroke-linejoin="round"/></svg>',
+  ear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18a3 3 0 0 0 5.12 2.12A3 3 0 0 0 16 18v-1a4 4 0 0 0 2-7.45" stroke-linecap="round"/><path d="M17 9a5 5 0 0 0-10 0c0 2 1 2.5 1 4.5S7 16 7 18" stroke-linecap="round"/></svg>',
+  body: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2.4"/><path d="M5 21v-6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  sbar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2H4v20h16V11" stroke-linejoin="round"/><path d="M14 2h6v6M20 2 11 11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.6"/><path d="M2 21v-1.5A4.5 4.5 0 0 1 6.5 15h3A4.5 4.5 0 0 1 14 19.5V21" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 15.2a3.6 3.6 0 0 1 6 2.7V21h-4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2-2.9 4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>'
+};
+
+const STAGES = [
+  {
+    id:1, icon:'talk', title:'O que é comunicação assertiva?',
+    blurb:'Conceito e os três estilos de comunicação.',
+    body:`<p>Comunicação assertiva é a capacidade de expressar ideias, opiniões e necessidades de forma <strong>clara, direta e respeitosa</strong>, sem deixar de considerar o ponto de vista do outro. Ela se diferencia de dois extremos comuns no dia a dia da equipe de enfermagem:</p>
+          <p><strong>Passivo</strong> — evita o conflito, deixa de expor opiniões ou problemas reais, mesmo quando isso compromete a assistência.<br><strong>Agressivo</strong> — impõe a própria visão, desrespeitando a fala e os sentimentos do outro, gerando atritos na equipe.</p>
+          <p>A postura assertiva permite, por exemplo, que um profissional aponte uma inconsistência em uma prescrição com firmeza e respeito, sem omitir o problema e sem gerar desgaste com o colega. Para o RT, desenvolver essa habilidade fortalece o trabalho em equipe e reduz ruídos que podem comprometer o cuidado.</p>`,
+    resource:{label:'Exemplo na prática · Podcast/artigo', title:'Comunicação Assertiva na Saúde — entrevista com especialista', url:'https://www.ccih.med.br/comunicacao-assertiva-na-saude/'},
+    source:'Fonte de base: Instituto CCIH+ (2024).'
+  },
+  {
+    id:2, icon:'ear', title:'Escuta ativa e empatia',
+    blurb:'A base para entender antes de responder.',
+    body:`<p>Escuta ativa é prestar atenção plena ao que o outro comunica — verbal e não verbalmente — antes de formular uma resposta. Envolve sentar-se de frente, manter postura aberta, olhar nos olhos e demonstrar interesse genuíno, sem interromper.</p>
+          <p>Para o RT, ouvir ativamente a equipe é o que permite identificar as reais necessidades de capacitação, dificuldades do dia a dia e situações de risco <em>antes</em> que se tornem problemas maiores. A escuta ativa também é o que faz o paciente — especialmente em momentos de vulnerabilidade — se sentir compreendido e seguro.</p>`,
+    resource:{label:'Exemplo na prática · Artigo científico', title:'Habilidades de Comunicação no Cuidado de Enfermagem na Atenção Primária à Saúde', url:'https://profsaude-abrasco.fiocruz.br/tcm/habilidades-comunicacao-cuidado-enfermagem-atencao-primaria-saude'},
+    source:'Fonte de base: ProfSaúde/Fiocruz.'
+  },
+  {
+    id:3, icon:'body', title:'Comunicação não verbal',
+    blurb:'Postura, tom de voz e contato visual.',
+    body:`<p>Boa parte de uma mensagem é transmitida sem palavras: postura corporal, expressões faciais, contato visual e tom de voz. Uma postura firme — mas não rígida ou ameaçadora — combinada a um tom de voz moderado comunica segurança e tranquilidade, mesmo em situações tensas.</p>
+          <p>Incoerências entre o que se diz e a linguagem corporal geram desconfiança e ruído na comunicação. Por isso, treinar a coerência entre fala e postura é parte essencial da assertividade no ambiente de cuidado.</p>`,
+    resource:{label:'Exemplo na prática · Guia ilustrado', title:'Guia de Habilidades de Comunicação no Cuidado de Enfermagem (UFPel)', url:'https://dms.ufpel.edu.br/site/wp-content/uploads/2023/06/Guia-de-Habilidades-de-Comunica%C3%A7%C3%A3o-no-Cuidado-de-Enfermagem.pdf'},
+    source:'Fonte de base: Universidade Federal de Pelotas (UFPel), 2022.'
+  },
+  {
+    id:4, icon:'shield', title:'Comunicação assertiva e segurança do paciente', safety:true,
+    blurb:'Etapa de destaque: segurança do paciente.',
+    tag:'Segurança do paciente',
+    body:`<p>A Portaria nº 529/2013 do Ministério da Saúde instituiu o <strong>Programa Nacional de Segurança do Paciente (PNSP)</strong>, definindo segurança do paciente como a redução, a um mínimo aceitável, do risco de dano desnecessário associado ao cuidado em saúde.</p>
+          <p>A RDC nº 36/2013 da Anvisa estabelece seis metas de segurança do paciente — entre elas, a <strong>comunicação efetiva entre profissionais de saúde</strong>. Falhas de comunicação estão entre as principais causas de eventos adversos evitáveis. Por isso, a comunicação assertiva não é apenas uma habilidade interpessoal: é um requisito direto de cuidado seguro, reduzindo ambiguidades na transmissão de informações clínicas entre a equipe.</p>`,
+    resource:{label:'Exemplo na prática · Portal institucional', title:'Segurança do Paciente — Ministério da Saúde (gov.br)', url:'https://www.gov.br/saude/pt-br/composicao/saes/seguranca-do-paciente'},
+    source:'Fonte de base: Portaria nº 529/2013 (MS); RDC nº 36/2013 (Anvisa).'
+  },
+  {
+    id:5, icon:'sbar', title:'Ferramenta SBAR na prática',
+    blurb:'Estrutura padronizada para passagens de caso.',
+    body:`<p>SBAR é um mecanismo simples para organizar a comunicação em momentos críticos, como a passagem de plantão ou a transferência de um paciente entre setores. Sua estrutura tem quatro passos:</p>
+          <p><strong>S</strong> — Situação atual.<br><strong>B</strong> — Background (histórico relevante).<br><strong>A</strong> — Avaliação do quadro.<br><strong>R</strong> — Recomendação/conduta sugerida.</p>
+          <p>O uso do SBAR reduz ambiguidades e padroniza a forma como as informações clínicas são repassadas, sendo uma das estratégias recomendadas para apoiar a meta de comunicação efetiva da segurança do paciente.</p>`,
+    resource:{label:'Exemplo na prática · Protocolo institucional', title:'Protocolo de Comunicação Efetiva (ferramenta SBAR)', url:'https://www.fcecon.am.gov.br/wp-content/uploads/2024/09/PROTOCOLO-DE-COMUNICACAO.pdf'},
+    source:'Fonte de base: Protocolo de Comunicação Efetiva, FCECON.'
+  },
+  {
+    id:6, icon:'team', title:'Liderança e gestão de conflitos na equipe',
+    blurb:'O papel do RT na mediação de conflitos.',
+    body:`<p>Conflitos de equipe geralmente surgem de processos de comunicação mal-elaborados ou de atitudes mal compreendidas. Como liderança, o RT/Coordenador deve atuar com senso de justiça (ouvir todas as partes antes de decidir) e flexibilidade (compreender os fatos sem rigidez excessiva), facilitando o diálogo entre os envolvidos.</p>
+          <p>Equipes de sucesso compartilham liderança, tomam decisões em conjunto e mantêm regras claras de comunicação e relação interpessoal — fatores diretamente associados à qualidade e à segurança do cuidado prestado.</p>`,
+    resource:{label:'Exemplo na prática · Artigo científico', title:'Aplicação prática do gerenciamento de conflitos em enfermagem nas organizações de saúde', url:'https://portal.secad.artmed.com.br/artigo/aplicacao-pratica-do-gerenciamento-de-conflitos-em-enfermagem-nas-organizacoes-de-saude'},
+    source:'Fonte de base: SECAD/Artmed.'
+  }
+];
+
+const nodesContainer = document.getElementById('nodes');
+const TOTAL_STEPS = STAGES.length + 1; // 6 conteúdos + 1 quiz final = 7 etapas
+const STORAGE_KEY = 'trilha-comunicacao-assertiva-v1';
+
+const state = { completed: new Set(), quizDone: false };
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (Array.isArray(data.completed)) state.completed = new Set(data.completed);
+    state.quizDone = !!data.quizDone;
+  } catch(e){ /* ignora storage indisponível */ }
+}
+
+function saveState(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      completed: [...state.completed], quizDone: state.quizDone
+    }));
+  } catch(e){ /* ignora storage indisponível */ }
+}
+
+loadState();
+
+function renderNodes(){
+  nodesContainer.innerHTML = '';
+  STAGES.forEach((s, idx) => {
+    const row = document.createElement('div');
+    row.className = 'node-row ' + (idx % 2 === 0 ? 'left' : 'right');
+    const unlocked = idx === 0 || state.completed.has(STAGES[idx-1].id);
+    const done = state.completed.has(s.id);
+    const card = document.createElement('div');
+    card.className = 'node-card' + (unlocked ? '' : ' locked') + (done ? ' done' : '') + (s.safety ? ' safety' : '');
+    card.innerHTML = `
+      <div class="node-bubble">${unlocked ? ICONS[s.icon] : lockIcon()}</div>
+      <div class="node-text">
+        <h3>Etapa ${s.id} · ${s.title}</h3>
+        <p>${s.blurb}</p>
+        ${s.tag ? `<span class="node-tag">${s.tag}</span>` : ''}
+      </div>`;
+    if (unlocked) card.addEventListener('click', () => openStage(s));
+    row.appendChild(card);
+    nodesContainer.appendChild(row);
+  });
+  updateProgress();
+  updateEndCap();
+}
+
+function lockIcon(){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg>';
+}
+
+function updateProgress(){
+  const total = TOTAL_STEPS;
+  const done = state.completed.size + (state.quizDone ? 1 : 0);
+  const pct = Math.round(done/total*100);
+  document.getElementById('progressText').textContent = `${done} de ${total} etapas concluídas`;
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function updateEndCap(){
+  const allDone = state.completed.size === STAGES.length;
+  const endCap = document.getElementById('endCap');
+  endCap.classList.toggle('unlocked', allDone);
+  endCap.onclick = allDone ? openQuiz : null;
+  const label = document.getElementById('endCapLabel');
+  if (label) label.textContent = state.quizDone
+    ? 'Etapa 7 · Quiz concluído ✓'
+    : 'Etapa 7 · Quiz e conclusão';
+}
+
+function openStage(s){
+  const modal = document.getElementById('modal');
+  modal.innerHTML = `
+    <div class="modal-head ${s.safety ? 'safety' : ''}">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <p class="modal-step">Etapa ${s.id} de 7</p>
+      <h2 class="modal-title">${s.title}</h2>
+      ${s.safety ? '<span class="safety-badge">🛡️ Foco em segurança do paciente</span>' : ''}
+    </div>
+    <div class="modal-body">
+      ${s.body}
+      <div class="resource ${s.safety ? 'safety-r' : ''}">
+        <div class="resource-icon">▶</div>
+        <div class="resource-text">
+          <p class="resource-label">${s.resource.label}</p>
+          <p class="resource-title">${s.resource.title}</p>
+          <a href="${s.resource.url}" target="_blank" rel="noopener noreferrer">Acessar exemplo →</a>
+        </div>
+      </div>
+      <p class="source-note">${s.source}</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal()">Fechar</button>
+      <button class="btn btn-primary ${s.safety ? 'safety' : ''}" onclick="completeStage(${s.id})">Concluir etapa</button>
+    </div>`;
+  document.getElementById('overlay').classList.add('show');
+}
+
+function completeStage(id){
+  state.completed.add(id);
+  saveState();
+  closeModal();
+  renderNodes();
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('show');
+}
+
+/* ---------------- Quiz ---------------- */
+const QUIZ = [
+  {q:'Qual estilo de comunicação expressa opiniões de forma clara e respeitosa, sem agressividade?', opts:['Passivo','Agressivo','Assertivo'], correct:2},
+  {q:'Qual meta da RDC nº 36/2013 (Anvisa) está diretamente relacionada à comunicação?', opts:['Comunicação efetiva entre profissionais de saúde','Cirurgia segura','Higienização das mãos'], correct:0},
+  {q:'O que significa a letra "R" na ferramenta SBAR?', opts:['Resultado','Recomendação','Registro'], correct:1},
+  {q:'Escuta ativa envolve principalmente:', opts:['Responder rapidamente para ganhar tempo','Prestar atenção plena, verbal e não verbal, antes de responder','Repetir tudo o que o paciente disse, palavra por palavra'], correct:1}
+];
+
+function openQuiz(){
+  const modal = document.getElementById('modal');
+  let html = `
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <p class="modal-step">Etapa final</p>
+      <h2 class="modal-title">Quiz de fixação</h2>
+    </div>
+    <div class="modal-body" id="quizBody">`;
+  QUIZ.forEach((item, qi) => {
+    html += `<div class="quiz-q">
+      <p class="qtext">${qi+1}. ${item.q}</p>
+      ${item.opts.map((o,oi)=>`<button class="opt" id="q${qi}o${oi}" onclick="answer(${qi},${oi})">${o}</button>`).join('')}
+    </div>`;
+  });
+  html += `</div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" id="finishBtn" onclick="showCertificate()" disabled>Concluir trilha</button>
+    </div>`;
+  modal.innerHTML = html;
+  document.getElementById('overlay').classList.add('show');
+}
+
+const answered = {};
+function answer(qi, oi){
+  if (answered[qi] !== undefined) return;
+  answered[qi] = oi;
+  const correct = QUIZ[qi].correct;
+  QUIZ[qi].opts.forEach((_, idx) => {
+    const btn = document.getElementById(`q${qi}o${idx}`);
+    btn.disabled = true;
+    if (idx === correct) btn.classList.add('correct');
+    else if (idx === oi) btn.classList.add('wrong');
+  });
+  if (Object.keys(answered).length === QUIZ.length){
+    document.getElementById('finishBtn').disabled = false;
+  }
+}
+
+function showCertificate(){
+  const correctCount = QUIZ.filter((item, qi) => answered[qi] === item.correct).length;
+  state.quizDone = true;
+  saveState();
+  updateProgress();
+  updateEndCap();
+  const modal = document.getElementById('modal');
+  modal.innerHTML = `
+    <div class="modal-head" style="background:linear-gradient(135deg,var(--petroleo),var(--petroleo-dark))">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <p class="modal-step">Trilha concluída</p>
+      <h2 class="modal-title">Parabéns!</h2>
+    </div>
+    <div class="cert">
+      <div class="shield">${ICONS.shield.replace('currentColor','#0F6E56')}</div>
+      <h2>Trilha de Comunicação Assertiva concluída</h2>
+      <p>Você acertou ${correctCount} de ${QUIZ.length} questões do quiz final.</p>
+      <p class="name-line">Grupo Alê · Educação Permanente em Saúde</p>
+      <p>UNIVIÇOSA — Extensão Curricular, 5º período de Enfermagem</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" onclick="closeModal()">Fechar</button>
+    </div>`;
+}
+
+// Fechar tocando fora do card ou com Esc
+document.getElementById('overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'overlay') closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+renderNodes();
+</script>
+</body>
+</html>
