@@ -39,7 +39,7 @@ body{
 /* ---------- Header ---------- */
 .topbar{
   background:linear-gradient(135deg,var(--petroleo) 0%, var(--petroleo-dark) 100%);
-  color:#fff;padding:28px 22px 26px;border-radius:0 0 28px 28px;
+  color:#fff;padding:calc(28px + env(safe-area-inset-top)) 22px 26px;border-radius:0 0 28px 28px;
   margin-bottom:8px;position:relative;overflow:hidden;
 }
 .topbar::after{
@@ -63,7 +63,7 @@ body{
 /* ---------- Trail ---------- */
 /* Base = mobile-first: coluna única, linha-guia à esquerda */
 .trail{position:relative;padding:22px 0 10px;}
-.trail-svg-line{position:absolute;left:27px;top:0;width:4px;height:100%;
+.trail-svg-line{position:absolute;left:42px;top:0;width:4px;height:100%;
   background-image:linear-gradient(var(--agua) 60%, transparent 0%);
   background-size:4px 14px;background-repeat:repeat-y;opacity:.55;z-index:0;}
 .node-row{display:flex;align-items:center;position:relative;z-index:1;margin-bottom:14px;}
@@ -86,7 +86,8 @@ body{
 .node-card.locked .node-bubble{background:#A9B7B1;box-shadow:0 0 0 5px #fff, 0 0 0 6px var(--line);}
 .node-card.safety .node-bubble{background:var(--coral);}
 .node-bubble svg{width:24px;height:24px;}
-.node-text h3{font-family:var(--font-display);font-size:15px;margin:0 0 3px;font-weight:700;}
+.node-text{min-width:0;}
+.node-text h3{overflow-wrap:anywhere;font-family:var(--font-display);font-size:15px;margin:0 0 3px;font-weight:700;}
 .node-text p{font-size:13px;color:var(--muted);margin:0;line-height:1.4;}
 .node-tag{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:700;letter-spacing:.04em;
   text-transform:uppercase;color:var(--coral-dark);background:#FBE7DE;padding:2px 8px;border-radius:99px;}
@@ -103,9 +104,13 @@ body{
   .node-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,110,86,0.14);border-color:var(--agua);}
   .node-card.locked:hover{transform:none;box-shadow:0 1px 2px rgba(20,40,32,0.04);border-color:var(--line);}
   .node-row.right .node-text{text-align:right;}
+  /* .trail na frente: a regra base vem depois deste bloco no arquivo */
+  .trail .start-flag, .trail .end-cap{align-items:center;margin:6px auto 18px;}
+  .trail .start-flag span, .trail .end-cap span{margin-left:0;}
 }
 
-.start-flag, .end-cap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px auto 18px;position:relative;z-index:1;}
+.start-flag, .end-cap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0 18px 12px;position:relative;z-index:1;}
+.start-flag span, .end-cap span{margin-left:-12px;}
 .start-flag .circ, .end-cap .circ{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:#fff;box-shadow:0 0 0 5px #fff, 0 0 0 6px var(--line);}
 .start-flag .circ svg, .end-cap .circ svg{width:30px;height:30px;}
@@ -119,6 +124,9 @@ body{
   padding:26px 16px;z-index:50;overflow-y:auto;backdrop-filter:blur(2px);
 }
 .overlay.show{display:flex;}
+.overlay{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+/* com o modal aberto a página de trás não rola junto */
+body.modal-open{overflow:hidden;}
 .modal{
   background:var(--card);border-radius:22px;max-width:560px;width:100%;margin-top:18px;
   overflow:hidden;box-shadow:0 30px 60px rgba(10,30,24,0.35);animation:pop .22s ease;
@@ -128,9 +136,9 @@ body{
 .modal-head.safety{background:linear-gradient(135deg,var(--coral) 0%, var(--coral-dark) 100%);}
 .modal-step{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#D6EFE4;font-weight:700;margin:0 0 6px;}
 .modal-head.safety .modal-step{color:#FCE2D5;}
-.modal-title{font-family:var(--font-display);font-weight:800;font-size:20px;margin:0;}
+.modal-title{font-family:var(--font-display);font-weight:800;font-size:20px;margin:0;padding-right:40px;overflow-wrap:anywhere;}
 .modal-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.18);border:none;color:#fff;
-  width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1;}
+  width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1;}
 .safety-badge{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--coral-dark);
   font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-top:10px;text-transform:uppercase;letter-spacing:.04em;}
 .modal-body{padding:22px 24px 8px;}
@@ -144,10 +152,10 @@ body{
 .resource-icon{flex:none;width:34px;height:34px;border-radius:50%;background:var(--petroleo);color:#fff;
   display:flex;align-items:center;justify-content:center;font-size:14px;}
 .resource.safety-r .resource-icon{background:var(--coral);}
-.resource-text{flex:1;}
+.resource-text{flex:1;min-width:0;}
 .resource-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 2px;}
-.resource-title{font-size:13.5px;font-weight:600;margin:0 0 6px;color:var(--ink);}
-.resource a{font-size:12.5px;color:var(--petroleo-dark);text-decoration:none;font-weight:700;}
+.resource-title{overflow-wrap:anywhere;font-size:13.5px;font-weight:600;margin:0 0 6px;color:var(--ink);}
+.resource a{display:inline-block;padding:6px 0;font-size:12.5px;color:var(--petroleo-dark);text-decoration:none;font-weight:700;}
 .resource.safety-r a{color:var(--coral-dark);}
 .resource a:hover{text-decoration:underline;}
 .source-note{font-size:11.5px;color:var(--muted);margin:14px 0 0;font-style:italic;}
@@ -155,6 +163,7 @@ body{
 .btn{font-family:var(--font-body);font-weight:700;font-size:13.5px;border:none;border-radius:99px;
   padding:11px 22px;cursor:pointer;transition:transform .12s ease, opacity .12s ease;}
 .btn:active{transform:scale(.97);}
+.btn[disabled]{opacity:.45;cursor:not-allowed;}
 .btn-primary{background:var(--petroleo);color:#fff;}
 .btn-primary.safety{background:var(--coral);}
 .btn-ghost{background:transparent;color:var(--muted);}
@@ -162,7 +171,7 @@ body{
 /* ---------- Quiz ---------- */
 .quiz-q{margin-bottom:18px;}
 .quiz-q p.qtext{font-weight:600;margin-bottom:10px;}
-.opt{display:block;width:100%;text-align:left;background:#F6F9F7;border:1.5px solid var(--line);
+.opt{color:inherit;display:block;width:100%;text-align:left;background:#F6F9F7;border:1.5px solid var(--line);
   border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:13.5px;cursor:pointer;font-family:var(--font-body);}
 .opt.correct{border-color:var(--petroleo);background:#EAF7F0;}
 .opt.wrong{border-color:var(--coral);background:#FDEFEA;}
@@ -186,12 +195,21 @@ footer.legend b{color:var(--ink);}
   .topbar{padding:24px 18px 22px;border-radius:0 0 22px 22px;}
   .title{font-size:21px;}
   .subtitle{font-size:14px;}
-  .overlay{padding:0;align-items:stretch;}
-  .modal{margin-top:0;border-radius:0;min-height:100%;max-width:none;}
+  .topbar{padding-top:calc(24px + env(safe-area-inset-top));}
+  /* Modal em tela cheia: cabeçalho e rodapé fixos, só o miolo rola.
+     Antes o .modal esticava até a altura da tela (flex stretch) e o overflow:hidden
+     cortava o resto — o quiz tinha 2 perguntas inalcançáveis e não dava pra concluir. */
+  .overlay{padding:0;align-items:stretch;overflow:hidden;}
+  .modal{margin:0;border-radius:0;max-width:none;height:100%;height:100dvh;display:flex;flex-direction:column;}
+  .modal-head{flex:none;padding:calc(20px + env(safe-area-inset-top)) 18px 20px;}
+  .modal-close{top:calc(12px + env(safe-area-inset-top));right:12px;}
+  .modal-body, .cert{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+  .modal-body{padding:20px 18px 12px;}
   .modal-body p{font-size:15px;}
   .opt{padding:14px;font-size:14.5px;}
   .btn{padding:13px 22px;font-size:14.5px;}
-  .modal-foot{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);}
+  .modal-foot{flex:none;background:var(--card);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));}
+  .modal-foot .btn-primary{flex:1;}
 }
 </style>
 </head>
@@ -402,7 +420,7 @@ function openStage(s){
       <button class="btn btn-ghost" onclick="closeModal()">Fechar</button>
       <button class="btn btn-primary ${s.safety ? 'safety' : ''}" onclick="completeStage(${s.id})">Concluir etapa</button>
     </div>`;
-  document.getElementById('overlay').classList.add('show');
+  showOverlay();
 }
 
 function completeStage(id){
@@ -412,8 +430,14 @@ function completeStage(id){
   renderNodes();
 }
 
+function showOverlay(){
+  document.getElementById('overlay').classList.add('show');
+  document.body.classList.add('modal-open');
+}
+
 function closeModal(){
   document.getElementById('overlay').classList.remove('show');
+  document.body.classList.remove('modal-open');
 }
 
 /* ---------------- Quiz ---------------- */
@@ -444,7 +468,7 @@ function openQuiz(){
       <button class="btn btn-primary" id="finishBtn" onclick="showCertificate()" disabled>Concluir trilha</button>
     </div>`;
   modal.innerHTML = html;
-  document.getElementById('overlay').classList.add('show');
+  showOverlay();
 }
 
 const answered = {};
